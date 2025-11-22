@@ -1,0 +1,221 @@
+// Define types for better type safety
+interface Header {
+  key: string;
+  value: string;
+}
+
+interface Redirect {
+  source: string;
+  destination: string;
+  permanent: boolean;
+}
+
+interface DeployConfig {
+  build: {
+    command: string;
+    output: string;
+  };
+  env: Record<string, string>;
+  redirects: Redirect[];
+  headers: Array<{ source: string; headers: Header[] }>;
+  cache: {
+    browserTTL: number;
+    edgeTTL: number;
+    swr: number;
+  };
+  vercel?: {
+    regions: string[];
+  };
+  netlify?: {
+    plugins: string[];
+  };
+}
+
+// Export the deployment configuration
+export const deployConfig: DeployConfig = {
+  // Build configuration
+  build: {
+    command: 'next build', // Next.js build command
+    output: '.next', // Output directory for the build
+  },
+
+  // Environment variables template
+  env: {
+    NEXT_PUBLIC_API_URL: 'https://api.example.com', // Public API URL
+    DATABASE_URL: '', // Database connection string (sensitive, should be set in platform)
+    NEXTAUTH_SECRET: '', // NextAuth secret (sensitive, should be set in platform)
+    NEXTAUTH_URL: 'https://your-saas-app.com', // NextAuth URL
+  },
+
+  // Redirect rules
+  redirects: [
+    {
+      source: '/old-page',
+      destination: '/new-page',
+      permanent: true,
+    },
+    {
+      source: '/blog/:slug',
+      destination: '/posts/:slug',
+      permanent: false,
+    },
+  ],
+
+  // Header security policies
+  headers: [
+    {
+      source: '/(.*)', // Apply to all routes
+      headers: [
+        {
+          key: 'Content-Security-Policy',
+          value:
+            "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.stripe.com https://*.stripe.network; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.example.com https://*.stripe.com https://*.stripe.network;",
+        },
+        {
+          key: 'X-Content-Type-Options',
+          value: 'nosniff',
+        },
+        {
+          key: 'X-Frame-Options',
+          value: 'DENY',
+        },
+        {
+          key: 'Referrer-Policy',
+          value: 'strict-origin-when-cross-origin',
+        },
+        {
+          key: 'Permissions-Policy',
+          value: 'geolocation=(), microphone=(), camera=()',
+        },
+      ],
+    },
+  ],
+
+  // Caching strategies
+  cache: {
+    browserTTL: 60 * 60 * 24 * 7, // 7 days (in seconds)
+    edgeTTL: 60 * 60 * 24, // 1 day (in seconds)
+    swr: 60 * 60, // 1 hour (in seconds) - Stale-While-Revalidate
+  },
+
+  // Vercel-specific settings
+  vercel: {
+    regions: ['iad1'], // Deploy to the IAD1 region (US East)
+  },
+
+  // Netlify-specific settings (example)
+  netlify: {
+    plugins: ['netlify-plugin-nextjs'],
+  },
+};
+
+// Define types for better type safety
+interface Header {
+  key: string;
+  value: string;
+}
+
+interface Redirect {
+  source: string;
+  destination: string;
+  permanent: boolean;
+}
+
+interface DeployConfig {
+  build: {
+    command: string;
+    output: string;
+  };
+  env: Record<string, string>;
+  redirects: Redirect[];
+  headers: Array<{ source: string; headers: Header[] }>;
+  cache: {
+    browserTTL: number;
+    edgeTTL: number;
+    swr: number;
+  };
+  vercel?: {
+    regions: string[];
+  };
+  netlify?: {
+    plugins: string[];
+  };
+}
+
+// Export the deployment configuration
+export const deployConfig: DeployConfig = {
+  // Build configuration
+  build: {
+    command: 'next build', // Next.js build command
+    output: '.next', // Output directory for the build
+  },
+
+  // Environment variables template
+  env: {
+    NEXT_PUBLIC_API_URL: 'https://api.example.com', // Public API URL
+    DATABASE_URL: '', // Database connection string (sensitive, should be set in platform)
+    NEXTAUTH_SECRET: '', // NextAuth secret (sensitive, should be set in platform)
+    NEXTAUTH_URL: 'https://your-saas-app.com', // NextAuth URL
+  },
+
+  // Redirect rules
+  redirects: [
+    {
+      source: '/old-page',
+      destination: '/new-page',
+      permanent: true,
+    },
+    {
+      source: '/blog/:slug',
+      destination: '/posts/:slug',
+      permanent: false,
+    },
+  ],
+
+  // Header security policies
+  headers: [
+    {
+      source: '/(.*)', // Apply to all routes
+      headers: [
+        {
+          key: 'Content-Security-Policy',
+          value:
+            "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.stripe.com https://*.stripe.network; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.example.com https://*.stripe.com https://*.stripe.network;",
+        },
+        {
+          key: 'X-Content-Type-Options',
+          value: 'nosniff',
+        },
+        {
+          key: 'X-Frame-Options',
+          value: 'DENY',
+        },
+        {
+          key: 'Referrer-Policy',
+          value: 'strict-origin-when-cross-origin',
+        },
+        {
+          key: 'Permissions-Policy',
+          value: 'geolocation=(), microphone=(), camera=()',
+        },
+      ],
+    },
+  ],
+
+  // Caching strategies
+  cache: {
+    browserTTL: 60 * 60 * 24 * 7, // 7 days (in seconds)
+    edgeTTL: 60 * 60 * 24, // 1 day (in seconds)
+    swr: 60 * 60, // 1 hour (in seconds) - Stale-While-Revalidate
+  },
+
+  // Vercel-specific settings
+  vercel: {
+    regions: ['iad1'], // Deploy to the IAD1 region (US East)
+  },
+
+  // Netlify-specific settings (example)
+  netlify: {
+    plugins: ['netlify-plugin-nextjs'],
+  },
+};
